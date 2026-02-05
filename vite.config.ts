@@ -1,20 +1,24 @@
 import {defineConfig} from 'vite';
-import react from '@vitejs/plugin-react';
+import react from '@vitejs/plugin-react-swc';
+import path from 'path';
+import svgr from 'vite-plugin-svgr';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    // 여기에 proxy 설정을 넣어야 합니다.
-    port: 5173,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3095',
-        changeOrigin: true,
-        // (선택사항) 만약 백엔드 주소에 /api가 없다면 rewrite가 필요할 수 있습니다.
-        // rewrite: (path) => path.replace(/^\/api/, ''),
-        // secure: false, // https를 쓴다면 false
-      },
+  plugins: [react(), svgr()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
+      '@assets': path.resolve(__dirname, 'src/assets'),
+      '@apis': path.resolve(__dirname, 'src/apis'),
+      '@components': path.resolve(__dirname, 'src/components'),
+      '@pages': path.resolve(__dirname, 'src/pages'),
+      '@hooks': path.resolve(__dirname, 'src/hooks'),
+      '@store': path.resolve(__dirname, 'src/store'),
+      '@src/types': path.resolve(__dirname, 'src/types'),
+      '@constants': path.resolve(__dirname, 'src/constants'),
+      '@context': path.resolve(__dirname, 'src/context'),
+      '@src/utils': path.resolve(__dirname, 'src/utils'),
     },
   },
 });

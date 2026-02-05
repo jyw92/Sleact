@@ -22,7 +22,6 @@ root.render(
       <ReactQueryDevtools />
       <App />
     </QueryClientProvider>
-    ,
   </BrowserRouter>,
 );
 // createRoot(document.getElementById('root')!).render(
